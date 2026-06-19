@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ ประวัติศาสตร์อยุธยาตอนต้น</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Noto+Serif+Thai:wght@400;700&display=swap');
+
+  :root {
+    --gold: #C8921A;
+    --gold-light: #F0C84A;
+    --deep: #1A0F00;
+    --ink: #2C1A00;
+    --parchment: #FBF5E6;
+    --parchment-dark: #F0E6CC;
+    --accent: #8B1A1A;
+    --correct: #2D6A4F;
+    --wrong: #8B1A1A;
+    --neutral: #5C4A2A;
+    --border: #C8A96A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--deep);
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: linear-gradient(135deg, #1A0F00 0%, #3D1F00 50%, #1A0F00 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 28px 20px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 20 L50 20 L38 29 L43 44 L30 35 L17 44 L22 29 L10 20 L25 20Z' fill='none' stroke='%23C8921A' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .site-header h1 {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+  .site-header .subtitle {
+    font-size: 0.9rem;
+    color: #C8A96A;
+    margin-top: 6px;
+    position: relative;
+  }
+  .crown {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  /* ─── MAIN WRAPPER ─── */
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  /* ─── STUDENT FORM ─── */
+  .form-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--neutral);
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #FFFCF4;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,146,26,0.15); }
+  .required { color: var(--accent); }
+
+  /* ─── QUIZ SECTION ─── */
+  #quiz-section { display: none; }
+  .progress-bar-wrap {
+    background: var(--parchment-dark);
+    border-radius: 20px;
+    height: 8px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--neutral);
+    text-align: right;
+    margin-bottom: 16px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFF8E8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .question-num {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .question-text {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    background: #FFFCF4;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.97rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.18s;
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: var(--parchment-dark);
+    border-color: var(--gold);
+    transform: translateX(3px);
+  }
+  .choice-btn.selected { border-color: var(--gold); background: #FFF6DC; }
+  .choice-btn.correct { border-color: var(--correct); background: #E8F5EE; color: var(--correct); font-weight: 600; }
+  .choice-btn.wrong { border-color: var(--wrong); background: #FBE8E8; color: var(--wrong); }
+  .choice-key {
+    font-weight: 700;
+    min-width: 22px;
+    color: var(--gold);
+  }
+  .choice-btn.correct .choice-key { color: var(--correct); }
+  .choice-btn.wrong .choice-key { color: var(--wrong); }
+
+  .explanation-box {
+    background: #F0F7F4;
+    border-left: 4px solid var(--correct);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: #1A3D2B;
+    line-height: 1.65;
+    display: none;
+  }
+  .explanation-box .exp-label {
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    color: var(--correct);
+  }
+
+  /* ─── NAV BUTTONS ─── */
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .btn {
+    padding: 11px 26px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #A87020);
+    color: #FFF8E8;
+    box-shadow: 0 3px 10px rgba(200,146,26,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(200,146,26,0.4); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--neutral);
+  }
+  .btn-secondary:hover { background: var(--parchment-dark); }
+  .btn-danger {
+    background: linear-gradient(135deg, var(--accent), #6B1010);
+    color: #FFF8E8;
+  }
+  .btn-danger:hover { transform: translateY(-1px); }
+
+  /* ─── RESULT PAGE ─── */
+  #result-section { display: none; }
+  .result-hero {
+    text-align: center;
+    padding: 10px 0 24px;
+  }
+  .result-trophy { font-size: 3.5rem; margin-bottom: 12px; }
+  .result-name {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .result-meta {
+    font-size: 0.88rem;
+    color: var(--neutral);
+    margin-top: 4px;
+  }
+  .score-display {
+    background: linear-gradient(135deg, #1A0F00, #3D1F00);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    text-align: center;
+    border: 2px solid var(--gold);
+  }
+  .score-big {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 3.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .score-label {
+    font-size: 0.88rem;
+    color: #C8A96A;
+    margin-top: 6px;
+  }
+  .score-pct {
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Review table */
+  .review-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 10px;
+  }
+  .review-table th {
+    background: var(--parchment-dark);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--neutral);
+    border-bottom: 2px solid var(--border);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .review-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .review-table tr:last-child td { border-bottom: none; }
+  .tick { color: var(--correct); font-weight: 700; }
+  .cross { color: var(--wrong); font-weight: 700; }
+
+  .export-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 520px) {
+    .card { padding: 18px 14px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: 1; }
+    .quiz-nav { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="crown">⚜</span>
+  <h1>แบบทดสอบประวัติศาสตร์อยุธยาตอนต้น</h1>
+  <div class="subtitle">เนื้อหา: การสถาปนา · จตุสดมภ์ · การปกครองภูมิภาค · โครงสร้างชนชั้น &nbsp;|&nbsp; 20 ข้อ</div>
+</header>
+
+<div class="wrapper">
+
+  <!-- STUDENT INFO -->
+  <div class="card" id="info-section">
+    <div class="form-title">📋 ข้อมูลผู้เข้าสอบ</div>
+    <div class="form-grid">
+      <div>
+        <label>ชื่อ <span class="required">*</span></label>
+        <input type="text" id="fname" placeholder="ชื่อจริง">
+      </div>
+      <div>
+        <label>นามสกุล <span class="required">*</span></label>
+        <input type="text" id="lname" placeholder="นามสกุล">
+      </div>
+      <div>
+        <label>ชั้น <span class="required">*</span></label>
+        <input type="text" id="grade" placeholder="เช่น ม.4/1">
+      </div>
+      <div>
+        <label>เลขที่ <span class="required">*</span></label>
+        <input type="number" id="num" placeholder="เลขที่" min="1">
+      </div>
+    </div>
+    <div style="margin-top:20px; text-align:right;">
+      <button class="btn btn-primary" onclick="startQuiz()">เริ่มทำข้อสอบ →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card" id="quiz-section">
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill"></div></div>
+    <div class="progress-label" id="prog-label">ข้อ 1 / 20</div>
+    <div id="section-badge" class="section-badge"></div>
+    <div class="question-num" id="q-num"></div>
+    <div class="question-text" id="q-text"></div>
+    <div class="choices" id="choices"></div>
+    <div class="explanation-box" id="exp-box">
+      <div class="exp-label">🔍 คำอธิบาย</div>
+      <div id="exp-text"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-secondary" id="prev-btn" onclick="navigate(-1)">← ก่อนหน้า</button>
+      <button class="btn btn-primary" id="next-btn" onclick="navigate(1)" disabled>ถัดไป →</button>
+      <button class="btn btn-danger" id="submit-btn" onclick="submitQuiz()" style="display:none">ส่งคำตอบ ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card" id="result-section">
+    <div class="result-hero">
+      <div class="result-trophy" id="result-trophy"></div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-meta" id="result-meta"></div>
+    </div>
+    <div class="score-display">
+      <div class="score-big"><span id="score-got">0</span> <span style="font-size:1.8rem;color:#C8A96A">/ 20</span></div>
+      <div class="score-label">คะแนนที่ได้</div>
+      <div class="score-pct" id="score-pct"></div>
+      <div id="grade-badge-el" class="grade-badge"></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="form-title">📊 สรุปผลรายข้อ</div>
+      <table class="review-table">
+        <thead><tr><th>ข้อ</th><th>คำถาม</th><th>คำตอบของคุณ</th><th>เฉลย</th><th>ผล</th></tr></thead>
+        <tbody id="review-body"></tbody>
+      </table>
+    </div>
+
+    <div class="export-row">
+      <button class="btn btn-primary" onclick="exportCSV()">⬇ ดาวน์โหลด CSV</button>
+      <button class="btn btn-secondary" onclick="restartQuiz()">🔄 ทำใหม่</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "การที่สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง) ทรงเลือกตั้งราชธานีที่ \"หนองโสน\" แทนที่จะเป็นเมืองอู่ทองเดิมหรือเมืองอื่น ๆ ในละแวกนั้น แสดงให้เห็นถึงอัจฉริยภาพทางด้านใดเด่นชัดที่สุดในเชิงยุทธศาสตร์ยุคคริสต์ศตวรรษที่ 14?",
+    choices: ["การหลีกเลี่ยงภัยสงครามจากอาณาจักรสุโขทัยที่กำลังแผ่อำนาจลงใต้","การเลือกทำเลที่ตั้งที่เป็นชุมทางคมนาคมทางน้ำเพื่อประโยชน์ทางการค้าโลกและการควบคุมเส้นทางยุทธศาสตร์","การตั้งรับวิกฤตการณ์ภัยแล้งและการขาดแคลนทรัพยากรน้ำในลุ่มแม่น้ำท่าจีน","การสืบทอดคติความเชื่อเรื่องศูนย์กลางจักรวาลตามแบบขอมโบราณอย่างเคร่งครัด"],
+    answer: 1,
+    explanation: "การเลือกหนองโสน (อยุธยา) มีความสำคัญในเชิงภูมิรัฐศาสตร์และการค้า เพราะมีแม่น้ำสามสายล้อมรอบ (เจ้าพระยา, ป่าสัก, ลพบุรี) ซึ่งอยู่ใกล้ทะเลพอที่เรือสินค้าต่างชาติจะเข้ามาค้าขายได้สะดวก ขณะเดียวกันก็อยู่ลึกพอที่จะป้องกันการโจมตีโดยตรงจากกองทัพเรือขอมหรือโจรสลัด"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "ข้อใดคือเหตุผลสำคัญที่สุดในทางประวัติศาสตร์ที่ระบุว่า อยุธยาตอนต้นเป็นการรวมตัวกันของกลุ่มอำนาจโบราณสองกลุ่มหลัก?",
+    choices: ["กลุ่มอำนาจจากสุพรรณภูมิ (อู่ทอง) และกลุ่มอำนาจจากละโว้ (ลพบุรี)","กลุ่มอำนาจจากนครศรีธรรมราชและกลุ่มอำนาจจากสุโขทัย","กลุ่มอำนาจจากหริภุญชัยและกลุ่มอำนาจจากตามพรลิงค์","กลุ่มอำนาจจากพุกามและกลุ่มอำนาจจากอาณาจักรขอมโบราณ"],
+    answer: 0,
+    explanation: "พระเจ้าอู่ทองทรงมีความสัมพันธ์ทางเครือญาติกับทั้งสองแคว้นนี้ การสถาปนาอยุธยาจึงเป็นการผสานผลประโยชน์ทางเศรษฐกิจและการทหารระหว่างแคว้นสุพรรณภูมิ (ฝั่งตะวันตก) และแคว้นละโว้ (ฝั่งตะวันออก) เข้าด้วยกัน"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "โครงสร้างการบริหารแบบ \"จตุสดมภ์\" ในสมัยอยุธยาตอนต้น ได้รับอิทธิพลทางวัฒนธรรมทางกฎหมายและการปกครองมาจากอารยธรรมใดเป็นหลัก และนำมาปรับปรุงเพื่อวัตถุประสงค์ใด?",
+    choices: ["อารยธรรมอินเดียโบราณ เพื่อสร้างระบบวรรณะในราชสำนัก","อารยธรรมจีนราชวงศ์ถัง เพื่อจัดตั้งระบบสอบจอหงวน","อารยธรรมขอมโบราณ เพื่อจัดระบบการบริหารบ้านเมืองให้เป็นสัดส่วนรองรับสังคมที่ขยายตัว","อารยธรรมพม่าแคว้นพุกาม เพื่อรวมศูนย์อำนาจเข้าสู่กองทัพ"],
+    answer: 2,
+    explanation: "ไทยรับคติและรูปแบบการปกครองบางส่วนมาจากขอม ทว่านำมาปรับเปลี่ยนให้เข้ากับบริบทของไทย โดยแบ่งหน้าที่ออกเป็น 4 กรม (เวียง วัง คลัง นา) เพื่อให้การบริหารจัดการราชธานีที่มีประชากรหลากหลายเป็นไปอย่างมีประสิทธิภาพ"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "หากเกิดคดีความประเภท \"ราษฎรทะเลาะวิวาทแย่งชิงที่ดินทำกินนอกเขตกำแพงเมือง\" ในสมัยอยุธยาตอนต้น หน่วยงานใดในจตุสดมภ์มีหน้าที่รับผิดชอบโดยตรง?",
+    choices: ["กรมเวียง","กรมวัง","กรมคลัง","กรมนา"],
+    answer: 3,
+    explanation: "กรมนา (เกษตราธิการ) มีหน้าที่ดูแลรักษาที่นา เสบียงอาหารหลวง และมีอำนาจในการพิจารณาคดีความที่เกี่ยวข้องกับที่ดินและการทำมาหากินของราษฎรนอกเขตเมือง"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "ในสมัยอยุธยาตอนต้น ตำแหน่ง \"ขุนคลัง\" นอกจากจะดูแลเรื่องรายรับรายจ่ายของแผ่นดินแล้ว เหตุใดจึงต้องทำหน้าที่ดูแล \"ชาวต่างชาติ\" และการทูตไปด้วยพร้อม ๆ กัน?",
+    choices: ["เพราะในเวลานั้นชาวต่างชาติทุกคนต้องเข้ามาทำงานเป็นเสมียนในกรมคลัง","เพราะรายได้หลักของอาณาจักรผูกติดอยู่กับการค้าสำเภาหลวงและการจัดเก็บภาษีปากเรือจากพ่อค้าต่างชาติ","เป็นอุบายในการกักขังและจำกัดบริเวณชาวต่างชาติไม่ให้ยุ่งเกี่ยวกับการเมืองภายใน","เพราะชาวต่างชาติส่วนใหญ่เป็นผู้นำเข้าเงินตราต่างประเทศมาแจกจ่ายให้ราษฎร"],
+    answer: 1,
+    explanation: "ระบบเศรษฐกิจของอยุธยาพึ่งพาการค้าทางทะเลสูงมาก กรมคลังจึงต้องทำหน้าที่บริหารจัดการท่าเรือ จัดเก็บภาษี (จังกอบ/ภาษีปากเรือ) และติดต่อสัมพันธ์กับทูตพาณิชย์ต่างชาติไปโดยปริยาย"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "การแบ่งการปกครองส่วนภูมิภาคในสมัยอยุธยาตอนต้นที่มี \"เมืองลูกหลวง\" ล้อมรอบราชธานีทั้ง 4 ทิศ สะท้อนถึงปัญหาในข้อใดมากที่สุด?",
+    choices: ["ความจำกัดด้านเทคโนโลยีการคมนาคมและการสื่อสารในการควบคุมหัวเมืองระยะไกล","ความต้องการกระจายอำนาจสู่ท้องถิ่นตามระบอบประชาธิปไตยโบราณ","การตั้งใจลดอำนาจของพระมหากษัตริย์โดยขุนนางส่วนกลาง","เพื่อส่งเสริมให้ราชโอรสแปรพักตร์ไปตั้งตัวเป็นเอกราชได้ง่ายขึ้น"],
+    answer: 0,
+    explanation: "ในยุคที่ไม่มีโทรเลขหรือถนน ยุทธศาสตร์การส่งพระราชโอรสหรือเจ้านายชั้นสูงไปครองเมืองหน้าด่านที่ห่างจากราชธานีระยะเดินเท้า 1-2 วัน มีไว้เพื่อเป็นกันชนและสามารถส่งข่าวหรือยกทัพมาช่วยราชธานีได้ทันท่วงทีเมื่อเกิดศึก"
+  },
+  {
+    section: "หมวด 1: การสถาปนาและการเมืองการปกครองตอนต้น",
+    text: "เหตุใดระบบการปกครองหัวเมืองที่มี \"เมืองลูกหลวง\" ในสมัยอยุธยาตอนต้น จึงถูกยกเลิกไปในสมัยสมเด็จพระบรมไตรโลกนาถ?",
+    choices: ["เมืองลูกหลวงประสบภัยธรรมชาติอย่างรุนแรงจนร้างไป","เจ้านายที่ไปปกครองเมืองลูกหลวงมักสะสมกำลังพลและแย่งชิงราชบัลลังก์กันเองเมื่อสิ้นรัชกาล","เกิดการเปลี่ยนเส้นทางการค้าโลกทำให้อำนาจทางเศรษฐกิจย้ายไปอยู่หัวเมืองชายทะเลทั้งหมด","พระมหากษัตริย์ทรงต้องการเปลี่ยนไปใช้ระบบผู้ว่าราชการจังหวัดแบบตะวันตก"],
+    answer: 1,
+    explanation: "จุดอ่อนของระบบเมืองหน้าด่านคือ เจ้านาย (พระราชโอรส) มีกองทัพและไพร่พลในมือของตนเอง เมื่อพระมหากษัตริย์ในราชธานีสวรรคต เจ้านายจากเมืองหน้าด่านมักจะยกทัพเข้ากรุงเพื่อแย่งชิงราชบัลลังก์ สมเด็จพระบรมไตรโลกนาถจึงทรงปฏิรูปเพื่อรวมศูนย์อำนาจเข้าสู่ศูนย์กลาง"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "ข้อใดเปรียบเทียบหน้าที่ของ \"กรมเวียง\" และ \"กรมวัง\" ในสมัยอยุธยาตอนต้นได้อย่างถูกต้องที่สุด?",
+    choices: ["กรมเวียงดูแลรักษาความสงบในเมือง / กรมวังดูแลพระราชพิธีและพิจารณาคดีความในราชสำนัก","กรมเวียงดูแลการเก็บภาษี / กรมวังดูแลการเกณฑ์แรงงานทหาร","กรมเวียงดูแลการค้าภายนอก / กรมวังดูแลการเกษตรกรรมทั้งหมด","กรมเวียงดูแลการศาสนา / กรมวังดูแลความปลอดภัยของพ่อค้าต่างชาติ"],
+    answer: 0,
+    explanation: "กรมเวียง (นครบาล) มีหน้าที่ปราบโจรผู้ร้าย ดูแลทุกข์สุขของราษฎรในเขตเมือง ส่วนกรมวัง (ธรรมาธิกรณ์) มีหน้าที่ดูแลความเรียบร้อยในพระราชวัง จัดงานพระราชพิธี และตัดสินคดีความของข้าราชบริพารหรือคดีส่วนพระองค์"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "หากพิจารณาในแง่ของ \"ความมั่นคงทางอาหารและการทหาร\" กรมใดในระบบจตุสดมภ์ทำหน้าที่เป็นกระดูกสันหลังในการสะสม \"เสบียงกรัง\" เพื่อรองรับสงครามในระยะยาว?",
+    choices: ["กรมเวียง","กรมวัง","กรมคลัง","กรมนา"],
+    answer: 3,
+    explanation: "กรมนาทำหน้าที่เก็บ \"หางข้าว\" (ภาษีข้าว) เข้าฉางหลวง ข้าวเหล่านี้จะถูกเก็บสำรองไว้ใช้ในยามเกิดศึกสงครามที่ข้าศึกมาล้อมเมืองเป็นเวลานาน เพื่อไม่ให้กองทัพและราษฎรในกำแพงเมืองอดอยาก"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "เสน่ห์และอัตลักษณ์เฉพาะของ \"กรมคลัง\" ในสมัยอยุธยาตอนต้นที่แตกต่างจากกระทรวงการคลังในปัจจุบันคืออะไร?",
+    choices: ["มีกองกำลังทหารรับจ้างส่วนตัวที่ประกอบด้วยชาวตะวันตกเท่านั้น","ควบรวมอำนาจการจัดเก็บภาษี การค้าขายระหว่างประเทศ และงานทางการทูตไว้ในหน่วยงานเดียว","มีหน้าที่พิมพ์ธนบัตรและเหรียญกษาปณ์แจกจ่ายให้ราชอาณาจักรอื่นยืม","เป็นหน่วยงานเดียวที่ไม่ต้องรายงานตรงต่อพระมหากษัตริย์"],
+    answer: 1,
+    explanation: "ในอดีตการทูตมักมาคู่กับการค้า กรมคลัง (พระคลัง) จึงต้องบริหารทั้งเงินหลวง จัดการเรือสำเภาของหลวง ต้อนรับคณะทูต และเจรจาการค้ากับต่างประเทศควบคู่กันไป"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "ในช่วงต้นอยุธยา เสนาบดีตำแหน่งใดในจตุสดมภ์ที่ต้องทำงานใกล้ชิดและได้รับความไว้วางใจจากพระมหากษัตริย์ในเชิง \"ความปลอดภัยส่วนพระองค์\" มากที่สุด?",
+    choices: ["ขุนเมือง (กรมเวียง)","ขุนวัง (กรมวัง)","ขุนคลัง (กรมคลัง)","ขุนนา (กรมนา)"],
+    answer: 1,
+    explanation: "ขุนวังดูแลกิจการภายในพระราชวังทั้งหมด รวมถึงกฎมณเฑียรบาลและการอารักขาความปลอดภัยภายในเขตพระราชฐาน จึงต้องเป็นผู้ที่กษัตริย์ไว้วางใจสูงสุด"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "\"จังกอบ\" และ \"ส่วย\" มีความแตกต่างกันอย่างไรในเชิงพฤตินัย?",
+    choices: ["จังกอบคือภาษีที่ดิน / ส่วยคือภาษีที่เก็บจากพ่อค้าต่างชาติเท่านั้น","จังกอบคือค่าผ่านทางหรือภาษีปากเรือที่เก็บตามขนาดสินค้า / ส่วยคือสิ่งของหรือเงินที่ไพร่ส่งมาแทนการถูกเกณฑ์แรงงาน","จังกอบคือเงินปรับจากคดีความ / ส่วยคือภาษีมรดกของขุนนาง","ทั้งสองอย่างเหมือนกันทุกประการ เพียงแต่เรียกคนละสมัย"],
+    answer: 1,
+    explanation: "จังกอบคือชักส่วนสินค้า (เช่น 10 หยิบ 1) หรือเก็บตามความกว้างของปากเรือ ส่วนส่วยคือผลผลิตท้องถิ่นหรือเงินที่ไพร่หัวเมืองห่างไกลส่งมาให้ราชสำนักเพื่อขอยกเว้นการเข้ามาใช้แรงงาน (เข้าเวร)"
+  },
+  {
+    section: "หมวด 2: เจาะลึกระบบจตุสดมภ์",
+    text: "การที่โครงสร้างจตุสดมภ์ไม่มีระบบ \"นายกรัฐมนตรี\" หรือผู้ประสานงานกลางในสมัยอยุธยาตอนต้น ส่งผลเสียในลักษณะใดมากที่สุดเมื่อเกิดภาวะวิกฤต?",
+    choices: ["พระมหากษัตริย์ทรงงานสบายเกินไปจนไม่มีพระราชอำนาจ","เกิดการทำงานที่ซ้ำซ้อนและการแย่งชิงผลประโยชน์ระหว่าง 4 กรม โดยต้องให้กษัตริย์เป็นผู้ตัดสินชี้ขาดทุกเรื่อง","ราษฎรไม่รู้ว่าจะต้องจ่ายภาษีให้กรมใดแน่","ขุนนางต่างชาติเข้ามาแทรกแซงระบบราชการได้ง่าย"],
+    answer: 1,
+    explanation: "เนื่องจากทั้ง 4 กรมมีฐานะเท่าเทียมกันและรายงานตรงต่อกษัตริย์ หากขาดการประสานงานที่ดีหรือเสนาบดีไม่ถูกกัน การบริหารจะติดขัดทันที เป็นเหตุให้สมัยหลังต้องตั้งอัครมหาเสนาบดีขึ้นมากลั่นกรองงาน"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "\"ระบบศักดินา\" ในสมัยอยุธยา ข้อใดคือ \"หน้าที่หลักที่แท้จริง\" ของตัวเลขศักดินา (เช่น ศักดินา 10,000) ในโครงสร้างสังคม?",
+    choices: ["เป็นดัชนีระบุจำนวนเงินบำนาญที่ได้รับจากต่างประเทศ","เป็นเครื่องกำหนดสิทธิ หน้าที่ ความรับผิดชอบทางกฎหมาย และจำนวนไพร่พลที่อยู่ใต้บังคับบัญชา","เป็นจำนวนโฉนดที่ดินที่สามารถซื้อขายทอดตลาดได้ตามใจชอบ","เป็นคะแนนสะสมเพื่อใช้ในการเลือกตั้งขุนนางส่วนกลาง"],
+    answer: 1,
+    explanation: "ศักดินาคือระบบจัดระเบียบสังคม ตัวเลขศักดินาจะบอกว่าคน ๆ นั้นมีอำนาจควบคุมคนได้มากแค่ไหน หากขึ้นศาลแล้วแพ้คดีจะต้องเสียค่าปรับมากน้อยเพียงใด (คิดตามศักดินา) และเป็นตัวกำหนดระดับเกียรติยศในสังคม"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "ชนชั้น \"ไพร่หลวง\" และ \"ไพร่สม\" ในสังคมอยุธยาตอนต้น มีความแตกต่างกันในแง่ของ \"การสังกัด\" อย่างไร?",
+    choices: ["ไพร่หลวงสังกัดพระมหากษัตริย์ (ทำงานให้รัฐ) / ไพร่สมสังกัดเจ้านายหรือขุนนางโดยตรง","ไพร่หลวงเป็นทหารรับจ้างต่างชาติ / ไพร่สมเป็นชาวนาไทย","ไพร่หลวงได้รับการยกเว้นภาษี / ไพร่สมต้องเสียภาษีเป็นสองเท่า","ไพร่หลวงมีศักดินาสูงกว่าขุนนาง / ไพร่สมไม่มีศักดินาเลย"],
+    answer: 0,
+    explanation: "ไพร่หลวงคือแรงงานของหลวง (กษัตริย์) ที่ต้องถูกเกณฑ์มาสร้างกำแพง ขุดคลอง หรือรบพุ่ง ส่วนไพร่สมคือไพร่ที่พระราชทานให้แก่เจ้านายหรือขุนนางตามโควตาศักดินา เพื่อให้ไปรับใช้และทำงานให้ขุนนางท่านนั้น"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "เหตุใดสังคมอยุธยาจึงต้องมีกฎหมายบังคับให้ราษฎรทุกคนต้อง \"สักเลก\" (การสักหมายหมู่และชื่อมูลนายบนผิวหนัง)?",
+    choices: ["เพื่อความเป็นระเบียบเรียบร้อยและความสวยงามตามแฟชั่นยุคนั้น","เพื่อป้องกันการหลบหนีการเกณฑ์แรงงาน และทำให้รัฐสามารถควบคุมบัญชีรายชื่อประชากรเพื่อความมั่นคงและการจัดเก็บภาษี","เป็นเครื่องหมายแสดงว่าบุคคลนั้นจบการศึกษาจากสำนักราชบัณฑิต","เพื่อจำแนกสัญชาติระหว่างคนไทยและคนจีนออกจากกันอย่างเด็ดขาด"],
+    answer: 1,
+    explanation: "ทรัพยากรที่มีค่าที่สุดในสมัยโบราณไม่ใช่ที่ดิน แต่คือ \"กำลังคน\" รัฐจึงต้องทำทุกทางรวมถึงการสักเลก เพื่อไม่ให้ไพร่หนีหายหรือย้ายสังกัดโดยพลการ ซึ่งจะทำให้รัฐสูญเสียแรงงานและกำลังทหาร"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "ในเชิงวิเคราะห์ สภาพความเป็นอยู่ของ \"ทาส\" ในสมัยอยุธยาตอนต้น แตกต่างจาก \"ทาสในระบบไร่นา (Slavery) ของอเมริกา\" อย่างไร?",
+    choices: ["ทาสอยุธยาไม่มีกฎหมายคุ้มครองชีวิต สามารถฆ่าทิ้งได้โดยไม่มีความผิด","ทาสอยุธยาส่วนใหญ่เป็นทาสสินไถ่ มีสิทธิไถ่ถอนตัวเองให้เป็นอิสระได้ และมีกฎหมายห้ามมูลนายทุบตีจนถึงแก่ชีวิต","ทาสอยุธยาต้องทำงานในโรงงานอุตสาหกรรมขนาดใหญ่เท่านั้น","ทาสอยุธยามีศักดินาสูงกว่าไพร่หลวงทั่วไป"],
+    answer: 1,
+    explanation: "ระบบทาสไทยมีความยืดหยุ่นกว่า ทาสส่วนใหญ่เกิดจากความยากจนจึงเอาตัวมาขัดดอก (ทาสสินไถ่) หากหาเงินมาคืนนายเงินก็หลุดเป็นไทได้ และกฎหมายอยุธยายังมีบทลงโทษขุนนางที่ทำร้ายทาสจนตาย"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "ชนชั้นใดในโครงสร้างสังคมอยุธยาที่ทำหน้าที่เป็น \"สะพานเชื่อม\" และ \"ตัวกลางในการลดความขัดแย้ง\" ระหว่างชนชั้นปกครองกับชนชั้นผู้ถูกปกครอง?",
+    choices: ["พ่อค้าต่างชาติ","พระสงฆ์","กองทัพทหารรับจ้าง","คณะทูตจากจีน"],
+    answer: 1,
+    explanation: "สถาบันสงฆ์เป็นสถาบันที่เปิดโอกาสให้คนทุกชนชั้น (ตั้งแต่ไพร่จนถึงกษัตริย์) บวชเรียนได้ พระสงฆ์ทำหน้าที่เป็นครู ผู้ให้คำปรึกษา และเป็นที่พึ่งทางใจ ช่วยลดช่องว่างทางชนชั้นและสร้างความผสานปรองดองในสังคม"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "\"ไพร่ส่วย\" คือกลุ่มคนลักษณะใด และเหตุใดรัฐจึงยินยอมให้คนกลุ่มนี้ส่งผลผลิตมาแทนการเข้าเวรใช้แรงงาน?",
+    choices: ["เป็นไพร่ที่อาศัยอยู่ในต่างประเทศและส่งเงินตราต่างประเทศมาให้","เป็นกลุ่มคนท้องถิ่นหรือชาติพันธุ์ที่อาศัยในป่าดง/หัวเมืองไกล ซึ่งมีความเชี่ยวชาญในการหาของป่าหายากที่รัฐต้องการ เช่น ดีบุก, รังนก, งาช้าง","เป็นขุนนางที่ถูกลดตำแหน่งลงมาเป็นคนรับใช้","เป็นไพร่ที่พิการหรือไม่สามารถทำงานหนักได้"],
+    answer: 1,
+    explanation: "การเดินทางจากหัวเมืองไกลเข้ามาทำงานในราชธานีมีต้นทุนสูงและไม่คุ้มค่า ประกอบกับรัฐอยุธยาต้องการของป่าและทรัพยากรเฉพาะถิ่นเพื่อส่งออกขายให้ต่างชาติ รัฐจึงอนุญาตให้ไพร่กลุ่มนี้หา \"ส่วย\" (ของป่า) ส่งมาแทนการใช้แรงงาน"
+  },
+  {
+    section: "หมวด 3: โครงสร้างชนชั้น ศักดินา และระบบไพร่",
+    text: "หากพิจารณาโครงสร้างสังคมอยุธยาตอนต้นผ่านมุมมอง \"ความเคลื่อนไหวทางสังคม (Social Mobility)\" ข้อใดกล่าวถูกต้องที่สุด?",
+    choices: ["สังคมอยุธยาเป็นระบบวรรณะที่ตายตัว ไม่สามารถเปลี่ยนสถานะชนชั้นได้เลยตลอดชีวิต","สถานะทางสังคมสามารถเปลี่ยนแปลงได้ เช่น ไพร่สร้างความดีความชอบในสงครามอาจเลื่อนเป็นขุนนาง หรือขุนนางทำความผิดอาจถูกลดตัวลงเป็นไพร่หรือทาส","ทาสเท่านั้นที่สามารถเลื่อนขั้นเป็นพระมหากษัตริย์ได้โดยตรง","ขุนนางทุกคนต้องสืบทอดตำแหน่งทางสายเลือดจากบิดาสู่บุตรเท่านั้น"],
+    answer: 1,
+    explanation: "แม้จะมีการแบ่งชนชั้นชัดเจน แต่ระบบสังคมอยุธยาเปิดช่องให้มีการเลื่อนหรือลดขั้นได้ โดยเฉพาะผ่านทาง \"การมุ้ง\" (แต่งงาน), \"การศึกสงคราม\" (สร้างความดีความชอบ), หรือ \"การบวชเรียน\" ทำให้โครงสร้างสังคมไม่ตึงเครียดจนเกินไป"
+  }
+];
+
+const KEYS = ['ก','ข','ค','ง'];
+let current = 0;
+let userAnswers = Array(20).fill(null);
+let student = {};
+
+function startQuiz() {
+  const fn = document.getElementById('fname').value.trim();
+  const ln = document.getElementById('lname').value.trim();
+  const gr = document.getElementById('grade').value.trim();
+  const nm = document.getElementById('num').value.trim();
+  if (!fn || !ln || !gr || !nm) { alert('กรุณากรอกข้อมูลให้ครบทุกช่อง'); return; }
+  student = { fname: fn, lname: ln, grade: gr, num: nm, datetime: new Date().toLocaleString('th-TH') };
+  document.getElementById('info-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  renderQuestion(0);
+}
+
+function renderQuestion(idx) {
+  current = idx;
+  const q = QUESTIONS[idx];
+  const total = QUESTIONS.length;
+
+  document.getElementById('prog-fill').style.width = ((idx / total) * 100) + '%';
+  document.getElementById('prog-label').textContent = `ข้อ ${idx + 1} / ${total}`;
+
+  // Section badge
+  const secEl = document.getElementById('section-badge');
+  secEl.textContent = q.section;
+
+  document.getElementById('q-num').textContent = `ข้อที่ ${idx + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  const answered = userAnswers[idx] !== null;
+
+  q.choices.forEach((c, ci) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    if (answered) {
+      if (ci === q.answer) btn.classList.add('correct');
+      else if (ci === userAnswers[idx]) btn.classList.add('wrong');
+      btn.disabled = true;
+    } else if (userAnswers[idx] === ci) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="choice-key">${KEYS[ci]}.</span><span>${c}</span>`;
+    btn.onclick = () => selectAnswer(ci);
+    choicesEl.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('exp-box');
+  document.getElementById('exp-text').textContent = q.explanation;
+  expBox.style.display = answered ? 'block' : 'none';
+
+  const nextBtn = document.getElementById('next-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const prevBtn = document.getElementById('prev-btn');
+
+  prevBtn.style.display = idx === 0 ? 'none' : '';
+  if (idx === total - 1) {
+    nextBtn.style.display = 'none';
+    submitBtn.style.display = '';
+    submitBtn.disabled = userAnswers[idx] === null;
+  } else {
+    nextBtn.style.display = '';
+    submitBtn.style.display = 'none';
+    nextBtn.disabled = userAnswers[idx] === null;
+  }
+}
+
+function selectAnswer(ci) {
+  if (userAnswers[current] !== null) return;
+  userAnswers[current] = ci;
+  renderQuestion(current);
+}
+
+function navigate(dir) {
+  const newIdx = current + dir;
+  if (newIdx >= 0 && newIdx < QUESTIONS.length) renderQuestion(newIdx);
+}
+
+function submitQuiz() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    if (!confirm(`ยังมี ${unanswered} ข้อที่ยังไม่ได้ตอบ ต้องการส่งคำตอบหรือไม่?`)) return;
+  }
+  showResult();
+}
+
+function showResult() {
+  document.getElementById('quiz-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'block';
+
+  const score = userAnswers.reduce((s, a, i) => s + (a === QUESTIONS[i].answer ? 1 : 0), 0);
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+
+  let trophy = '🥇', gradeText = 'ยอดเยี่ยม', gradeColor = '#2D6A4F', gradeBg = '#E8F5EE';
+  if (pct < 50) { trophy = '📚'; gradeText = 'ต้องปรับปรุง'; gradeColor = '#8B1A1A'; gradeBg = '#FBE8E8'; }
+  else if (pct < 70) { trophy = '🥉'; gradeText = 'พอใช้'; gradeColor = '#7A5C00'; gradeBg = '#FFF6DC'; }
+  else if (pct < 85) { trophy = '🥈'; gradeText = 'ดี'; gradeColor = '#1A5080'; gradeBg = '#E8F0FB'; }
+
+  document.getElementById('result-trophy').textContent = trophy;
+  document.getElementById('result-name').textContent = `${student.fname} ${student.lname}`;
+  document.getElementById('result-meta').textContent = `ชั้น ${student.grade} เลขที่ ${student.num} · ${student.datetime}`;
+  document.getElementById('score-got').textContent = score;
+  document.getElementById('score-pct').textContent = `${pct}%`;
+  const gb = document.getElementById('grade-badge-el');
+  gb.textContent = gradeText;
+  gb.style.background = gradeBg;
+  gb.style.color = gradeColor;
+  gb.style.border = `2px solid ${gradeColor}`;
+
+  const tbody = document.getElementById('review-body');
+  tbody.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const ua = userAnswers[i];
+    const correct = ua === q.answer;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="text-align:center;font-weight:700;color:var(--gold)">${i+1}</td>
+      <td style="max-width:260px">${q.text.substring(0,60)}…</td>
+      <td>${ua !== null ? KEYS[ua] + '. ' + q.choices[ua].substring(0,30) + '…' : '—'}</td>
+      <td style="color:var(--correct);font-weight:600">${KEYS[q.answer]}. ${q.choices[q.answer].substring(0,30)}…</td>
+      <td style="text-align:center">${correct ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  student._score = score;
+  student._pct = pct;
+  student._grade = gradeText;
+}
+
+function exportCSV() {
+  const score = student._score;
+  const rows = [
+    ['ชื่อ','นามสกุล','ชั้น','เลขที่','วันเวลา','คะแนน','คะแนนเต็ม','เปอร์เซ็นต์','ผลการประเมิน']
+      .join(','),
+    [student.fname, student.lname, student.grade, student.num, student.datetime, score, 20, student._pct+'%', student._grade]
+      .map(v => `"${v}"`).join(','),
+    '',
+    ['ข้อที่','คำถาม','คำตอบที่เลือก','เฉลย','ผล'].join(','),
+    ...QUESTIONS.map((q, i) => {
+      const ua = userAnswers[i];
+      return [
+        i+1,
+        `"${q.text.replace(/"/g,'""')}"`,
+        ua !== null ? `"${KEYS[ua]}. ${q.choices[ua].replace(/"/g,'""')}"` : '"—"',
+        `"${KEYS[q.answer]}. ${q.choices[q.answer].replace(/"/g,'""')}"`,
+        ua === q.answer ? 'ถูก' : 'ผิด'
+      ].join(',');
+    })
+  ];
+
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `quiz_${student.fname}_${student.lname}_${student.grade}_${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function restartQuiz() {
+  userAnswers = Array(20).fill(null);
+  current = 0;
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('info-section').style.display = 'block';
+}
+</script>
+</body>
+</html>
